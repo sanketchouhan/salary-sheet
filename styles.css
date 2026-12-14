@@ -1,0 +1,257 @@
+.container {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.sheet-meta {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+  align-items: center;
+}
+
+.sheet-meta label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.sheet-meta input {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.salary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.salary-table th,
+.salary-table td {
+  border: 1px solid #d1d5db;
+  padding: 0.6rem;
+  text-align: left;
+}
+
+.salary-table th {
+  background-color: #f3f4f6;
+}
+
+.salary-table input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.btn {
+  padding: 0.35rem 0.7rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn-save {
+  background-color: #16a34a;
+  color: #fff;
+}
+
+.btn-edit {
+  background-color: #2563eb;
+  color: #fff;
+}
+
+.btn-delete {
+  background-color: #dc2626;
+  color: #fff;
+}
+
+.btn-add {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: #111827;
+  color: #fff;
+}
+
+.words-input-wrapper {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.words-input-wrapper label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.words-input-wrapper input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.data-section {
+  margin-top: 2.5rem;
+}
+
+.report-capture {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 4px;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+/* Printable / formatted sheet table matching reference */
+.sheet-report {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Calibri, Arial, sans-serif;
+  font-size: 0.95rem;
+  color: #000;
+}
+
+.sheet-report th,
+.sheet-report td {
+  border: 1.5px solid #000;
+  padding: 0.3rem 0.5rem;
+}
+
+.sheet-report .report-title {
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding: 0.45rem;
+}
+
+.sheet-report .report-subtitle {
+  text-align: center;
+  font-weight: 700;
+}
+
+.sheet-report .report-meta {
+  text-align: left;
+  font-weight: 700;
+}
+
+.sheet-report .report-col-header th {
+  background-color: #c4d79b;
+  font-weight: 700;
+  text-align: center;
+  vertical-align: bottom;
+  padding-bottom: 0.35rem;
+}
+
+.sheet-report .col-sno {
+  text-align: right;
+  width: 9%;
+}
+
+.sheet-report .col-name {
+  text-align: left;
+  width: 41%;
+}
+
+.sheet-report .col-acc {
+  text-align: center;
+  width: 26%;
+}
+
+.sheet-report .col-salary {
+  text-align: right;
+  width: 24%;
+}
+
+.sheet-report .total-row td {
+  font-weight: 700;
+}
+
+.sheet-report .total-label {
+  text-align: left;
+}
+
+.amount-in-words {
+  text-align: center;
+  margin-top: 0.4rem;
+  font-family: Calibri, Arial, sans-serif;
+  font-size: 1rem;
+  color: #000;
+}
+
+.download-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.btn-download {
+  padding: 0.5rem 1.1rem;
+  background-color: #16a34a;
+  color: #fff;
+}
+
+.btn-store {
+  padding: 0.5rem 1.1rem;
+  background-color: #2563eb;
+  color: #fff;
+}
+
+.saved-list-section {
+  margin-top: 2.5rem;
+}
+
+.saved-list-section h2 {
+  margin-bottom: 0.75rem;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .report-capture,
+  .report-capture * {
+    visibility: visible;
+  }
+
+  .report-capture {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  .sheet-report .report-col-header th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

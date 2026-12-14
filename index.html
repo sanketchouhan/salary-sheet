@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salary Sheet</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Salary Sheet</h1>
+      <div class="sheet-meta">
+        <label>
+          Title:
+          <input type="text" id="sheet-title" />
+        </label>
+      </div>
+      <div class="sheet-meta">
+        <label>
+          Date:
+          <input type="date" id="sheet-date" />
+        </label>
+        <label>
+          Cheque No.:
+          <input
+            type="text"
+            id="cheque-number"
+            placeholder="Enter cheque number"
+          />
+        </label>
+      </div>
+      <div id="salary-sheet"></div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
