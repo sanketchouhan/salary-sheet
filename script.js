@@ -480,6 +480,22 @@ function render() {
   const table = document.createElement("table");
   table.className = "salary-table";
 
+  const tableToolbar = document.createElement("div");
+  tableToolbar.className = "table-toolbar";
+  tableToolbar.appendChild(
+    createButton("Sort by Account Name", "btn-sort", () => {
+      rows.sort((a, b) => {
+        const nameA = a.accountName.trim();
+        const nameB = b.accountName.trim();
+        if (!nameA) return nameB ? 1 : 0;
+        if (!nameB) return -1;
+        return nameA.localeCompare(nameB, undefined, { sensitivity: "base" });
+      });
+      render();
+    }),
+  );
+  root.appendChild(tableToolbar);
+
   const thead = document.createElement("thead");
   const headerRow = document.createElement("tr");
   columns.forEach((col) => {

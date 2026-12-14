@@ -47,6 +47,16 @@
   background-color: #f3f4f6;
 }
 
+.table-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.table-toolbar + .salary-table {
+  margin-top: 0.5rem;
+}
+
 .salary-table input {
   width: 100%;
   box-sizing: border-box;
@@ -77,6 +87,11 @@
 
 .btn-edit {
   background-color: #2563eb;
+  color: #fff;
+}
+
+.btn-sort {
+  background-color: #4b5563;
   color: #fff;
 }
 
