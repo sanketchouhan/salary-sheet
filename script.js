@@ -1,13 +1,18 @@
 const root = document.getElementById("salary-sheet");
 const titleInput = document.getElementById("sheet-title");
 const dateInput = document.getElementById("sheet-date");
+const paymentMonthInput = document.getElementById("payment-month");
 const chequeInput = document.getElementById("cheque-number");
 
 const today = new Date();
 const yyyy = today.getFullYear();
 const mm = String(today.getMonth() + 1).padStart(2, "0");
 const dd = String(today.getDate()).padStart(2, "0");
+
+titleInput.value = "";
 dateInput.value = `${yyyy}-${mm}-${dd}`;
+paymentMonthInput.value = `${yyyy}-${mm}`;
+chequeInput.value = "";
 
 const columns = [
   "Serial No.",
@@ -38,6 +43,7 @@ function saveCurrentSheet(validRows) {
   store[chequeNo] = {
     title: titleInput.value.trim(),
     date: dateInput.value.trim(),
+    paymentMonth: paymentMonthInput.value.trim(),
     chequeNo,
     amountInWords: customAmountInWords,
     rows: validRows.map((r) => ({
@@ -56,6 +62,8 @@ function loadSheet(chequeNo) {
   if (!sheet) return;
   titleInput.value = sheet.title || "";
   dateInput.value = sheet.date || "";
+  paymentMonthInput.value =
+    sheet.paymentMonth || (sheet.date ? sheet.date.slice(0, 7) : "");
   chequeInput.value = sheet.chequeNo || "";
   rows = (sheet.rows || []).map((r) => ({
     accountName: r.accountName,
@@ -246,11 +254,8 @@ function numberToIndianWords(num) {
 }
 
 function getFormattedDateInfo() {
-  const val = dateInput.value;
-  if (!val) {
-    return { dateStr: "", monthYear: "" };
-  }
-  const [year, month, day] = val.split("-");
+  const [dateYear, dateMonth, day] = dateInput.value.split("-");
+  const [paymentYear, paymentMonth] = paymentMonthInput.value.split("-");
   const monthNames = [
     "January",
     "February",
@@ -265,10 +270,10 @@ function getFormattedDateInfo() {
     "November",
     "December",
   ];
-  const monthName = monthNames[Number(month) - 1] || "";
+  const monthName = monthNames[Number(paymentMonth) - 1] || "";
   return {
-    dateStr: `${day}.${month}.${year}`,
-    monthYear: `${monthName}-${year}`,
+    dateStr: dateInput.value ? `${day}.${dateMonth}.${dateYear}` : "",
+    monthYear: paymentMonth ? `${monthName}-${paymentYear}` : "",
   };
 }
 
@@ -659,6 +664,7 @@ function render() {
 
 titleInput.addEventListener("input", render);
 dateInput.addEventListener("input", render);
+paymentMonthInput.addEventListener("input", render);
 chequeInput.addEventListener("input", render);
 
 render();
